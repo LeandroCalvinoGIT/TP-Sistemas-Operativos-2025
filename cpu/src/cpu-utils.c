@@ -123,9 +123,8 @@ void _handshake_kernel_con_cpu_id(int fd_conexion, char* cpu_id) {
 
 void check_interrupt(){
      while (1) {
-        log_trace(logger_cpu, "AY");
+        
         sem_wait(&sem_cpu);
-        log_trace(logger_cpu, "DIOS MIO");
 
         if(flag_interrupt){
             log_warning(logger_cpu, "## Llega interrupción al puerto Interrupt");
@@ -142,7 +141,7 @@ void check_interrupt(){
         
         } else {
             pedir_instruccion_a_memoria(pcb_actual);
-            log_trace(logger_cpu, "CLARENCE");
+            log_trace(logger_cpu, "siguiente instruccion");
 
         }
 
@@ -765,15 +764,8 @@ void actualizar_memoria_principal_completa() {
             enviar_write_a_memoria(pcb_actual->pid, direccion_fisica, pagina->contenido, mmu->tamanio_pagina, WRITE_MEMORIA_CACHE);
             sem_wait(&sem_respuesta_memo);
 
-            if (respuesta_memo && strcmp(respuesta_memo, "WRITE completado con éxito") == 0) {
-                log_info(logger_cpu, "PID: <%d> - Memory Update - Página: <%d> - Frame: <%d>", pcb_actual->pid, pagina->nro_pagina, marco);
-            } else if (respuesta_memo) {
-                log_error(logger_cpu, "Error al actualizar la memoria principal para PID: %d, Página: %d", pcb_actual->pid, pagina->nro_pagina);
-                log_error(logger_cpu, "Respuesta inesperada de memoria: %s", respuesta_memo);
-            } else {
-                log_error(logger_cpu, "Error: respuesta NULL al actualizar la memoria principal para PID: %d, Página: %d", pcb_actual->pid, pagina->nro_pagina);
-            }
-
+            log_info(logger_cpu, "PID: <%d> - Memory Update - Página: <%d> - Frame: <%d>", pcb_actual->pid, pagina->nro_pagina, marco);
+            
             free(respuesta_memo);
             free(pre_dir.entrada_nivel);
             pagina->bit_modificado = false;

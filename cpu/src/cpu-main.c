@@ -7,7 +7,7 @@ int main(int argc, char* argv[]){
  
 	// argv[1] = "1";
 
-	 argv[2] = "prueba_general/";
+	//argv[2] = "prueba_general/";
 
 	char* cpu_id = argv[1];
 

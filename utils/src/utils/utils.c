@@ -61,6 +61,10 @@ char* convertir_cod_op_a_string(op_code codigo_operacion){
 			return "WRITE_MEMORIA";
 		case READ_MEMORIA:
 			return "READ_MEMORIA";
+		case READ_MEMORIA_CACHE:
+			return "READ_MEMORIA_CACHE";
+		case WRITE_MEMORIA_CACHE:
+			return "WRITE_MEMORIA_CACHE";
 		default:
 			return "[ERROR] Código de operación desconocido:";
 	}

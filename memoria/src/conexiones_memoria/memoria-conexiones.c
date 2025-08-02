@@ -33,7 +33,7 @@ int manejar_conexion_kernel(void* void_socket_cliente){
 	t_paquete* paquete = crear_paquete_con_codigo(PAQUETE);
 
 	paquete->codigo_operacion = recibir_cod_operacion(socket_cliente);
-	log_warning(logger_memoria, "RECIBI CODIGO: %d", paquete->codigo_operacion );
+	log_warning(logger_memoria, "[RECV] Recibido código de operación: %s (nro: %d)", convertir_cod_op_a_string(paquete->codigo_operacion), paquete->codigo_operacion);
 	recibir_buffer_en_paquete(socket_cliente, paquete);
 
 	if(paquete->buffer->stream == NULL){
@@ -161,7 +161,7 @@ int manejar_conexion_cpu(void* void_socket_cliente){
 		t_paquete* paquete = crear_paquete_con_codigo(PAQUETE);
 
 		paquete->codigo_operacion = recibir_cod_operacion(socket_cliente);
-
+		log_warning(logger_memoria, "[RECV] Recibido código de operación: %s (nro: %d)", convertir_cod_op_a_string(paquete->codigo_operacion), paquete->codigo_operacion);
 		recibir_buffer_en_paquete(socket_cliente, paquete);
 	
 		if(paquete->buffer->stream == NULL){

@@ -180,9 +180,9 @@ void ejecutar_instruccion(t_instruccion* instruccion) {
             pcb_actual->pc++;
             
             sem_post(&sem_cpu); 
-
             eliminar_paquete(paquete);
 			break;
+
 		case INSTR_WRITE:
             log_info(logger_cpu, "##PID <%d> | Ejecutando: <%s> <%s> <%s>", 
                 pcb_actual->pid, obtener_nombre_instruccion(instruccion->tipo), instruccion->parametros.write.direccion, instruccion->parametros.write.datos);          
@@ -377,7 +377,7 @@ void ejecutar_instruccion(t_instruccion* instruccion) {
 			break;
 		case INSTR_DUMP_MEMORY:
             if(cache_esta_activada()){
-                log_error(logger_cpu, "SE ENTRA A cache_esta_activada");
+                log_warning(logger_cpu, "Actualizando memoria principal completa");
                 actualizar_memoria_principal_completa();
             }
             if(tlb_esta_activada())
@@ -414,7 +414,11 @@ void ejecutar_instruccion(t_instruccion* instruccion) {
 			log_info(logger_cpu, "##PID: <%d> | Ejecutando: <%s>", pcb_actual->pid, 
                 obtener_nombre_instruccion(instruccion->tipo));
 
-            
+            if(cache_esta_activada())
+                actualizar_memoria_principal_completa();
+            if(tlb_esta_activada())
+				limpiar_tlb();
+                
             paquete->codigo_operacion = SYSCALL_EXIT;
 
             agregar_a_paquete(paquete, &(pcb_actual->pid), sizeof(uint8_t));
@@ -431,10 +435,7 @@ void ejecutar_instruccion(t_instruccion* instruccion) {
 
             log_debug(logger_cpu, "Enviando SYSCALL_EXIT a Kernel");
             flag_exit = true;
-            if(cache_esta_activada())
-                actualizar_memoria_principal_completa();
-            if(tlb_esta_activada())
-				limpiar_tlb();
+            
           //  sem_post(&sem_cpu_kernel);
 			break;
 		default:
